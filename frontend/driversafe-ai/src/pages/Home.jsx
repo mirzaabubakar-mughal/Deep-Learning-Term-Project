@@ -3,7 +3,7 @@ import Card from '../components/common/Card.jsx';
 
 const STEPS = [
   { title: 'Choose a source', text: 'Use the live webcam or upload a recorded video.' },
-  { title: 'Pick a model', text: 'Run detection with the CNN or the EfficientNet model.' },
+  { title: 'Pick a model', text: 'Run detection with CNN, EfficientNet, or ResNet18.' },
   { title: 'Get alerted', text: 'Sleepy eyes for 5 seconds trigger a clear on-screen alarm.' },
 ];
 
@@ -12,7 +12,7 @@ export default function Home() {
     <>
       <section className="hero">
         <div>
-          <span className="tag">CNN + EfficientNet</span>
+          <span className="tag">CNN + EfficientNet + ResNet18</span>
           <h1 className="hero-title">Stay alert. Stay safe on every drive.</h1>
           <p className="sub">
             DriveSafe AI watches the driver&apos;s eyes through a webcam or an uploaded video and sounds an alarm after
@@ -51,7 +51,7 @@ export default function Home() {
       <Card className="cta">
         <div>
           <h2 className="section-title">See how the model decides</h2>
-          <p className="sub small-text">Grad-CAM heatmaps show which part of the eye drove each prediction.</p>
+          <p className="sub small-text">Grad-CAM heatmaps are planned, but are not available yet.</p>
         </div>
         <Link to="/dashboard" className="btn pri">
           Open Dashboard

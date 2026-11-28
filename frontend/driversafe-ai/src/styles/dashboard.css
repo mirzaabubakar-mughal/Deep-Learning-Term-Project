@@ -12,6 +12,7 @@
 
 .box { position: absolute; border-radius: 8px; border: 3px solid var(--awake-line); }
 .box-sleepy { border-color: var(--sleepy-line); }
+.eye-box-label { position: absolute; top: 2px; left: 2px; padding: 3px 4px; border-radius: 3px; background: rgba(15, 23, 42, 0.9); color: #fff; font-size: 11px; font-weight: 700; line-height: 1; }
 
 .upload { display: flex; align-items: center; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
 .upload .btn { height: 44px; min-width: 0; }

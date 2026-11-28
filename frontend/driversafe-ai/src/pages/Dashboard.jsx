@@ -66,6 +66,7 @@ export default function Dashboard() {
           videoRef={videoRef}
           status={detection.status}
           bbox={detection.bbox}
+          eyes={detection.eyes}
           sourceLabel={isWebcam ? 'Webcam' : 'Uploaded video'}
           modelLabel={model.label}
           error={source.error || detection.error}

@@ -1,10 +1,16 @@
 import Card from '../common/Card.jsx';
 import StatusPill from '../common/StatusPill.jsx';
-import { STATUS } from '../../config/constants.js';
+import { EYE_CLOSED_THRESHOLD, STATUS } from '../../config/constants.js';
 
 // Note: the eye box assumes the video fills the frame (16:9 sources line up exactly).
-export default function VideoPreview({ videoRef, status, bbox, sourceLabel, modelLabel, error, hasSource, children }) {
+export default function VideoPreview({ videoRef, status, bbox, eyes = [], sourceLabel, modelLabel, error, hasSource, children }) {
   const boxClass = status === STATUS.SLEEPY ? 'box box-sleepy' : 'box box-awake';
+  const getBoxStyle = ({ x, y, w, h }) => ({
+    left: `${x * 100}%`,
+    top: `${y * 100}%`,
+    width: `${w * 100}%`,
+    height: `${h * 100}%`,
+  });
 
   return (
     <Card title="Video preview">
@@ -16,15 +22,20 @@ export default function VideoPreview({ videoRef, status, bbox, sourceLabel, mode
         <span className="chip">
           {sourceLabel} · {modelLabel}
         </span>
-        {bbox && status !== STATUS.IDLE && (
+        {eyes.length > 0 && status !== STATUS.IDLE && status !== STATUS.NO_FACE
+          ? eyes.map((eye) => (
+            <div
+              key={eye.name}
+              className={`box${eye.probability >= EYE_CLOSED_THRESHOLD ? ' box-sleepy' : ''}`}
+              style={getBoxStyle(eye.box)}
+            >
+              <span className="eye-box-label">{eye.probability.toFixed(2)}</span>
+            </div>
+          ))
+          : bbox && status !== STATUS.IDLE && status !== STATUS.NO_FACE && (
           <div
             className={boxClass}
-            style={{
-              left: `${bbox.x * 100}%`,
-              top: `${bbox.y * 100}%`,
-              width: `${bbox.w * 100}%`,
-              height: `${bbox.h * 100}%`,
-            }}
+            style={getBoxStyle(bbox)}
           />
         )}
       </div>

@@ -1,7 +1,7 @@
 # DriveSafe AI – Frontend
 
 Driver Drowsiness Detection dashboard built with React and Vite.
-It runs on placeholder data until the Python backend is connected.
+The dashboard supports the CNN, EfficientNet-B0, and ResNet18 eye classifiers.
 
 ## Run
 
@@ -36,12 +36,12 @@ src/
 
 ## Connecting the Python backend
 
-1. Copy `.env.example` to `.env` and set `VITE_USE_MOCK=false` and `VITE_API_URL`.
-2. Implement two endpoints (contracts are documented in `src/services/detectionService.js`):
-   - `POST /predict` – multipart `frame` (JPEG) and `model` (`cnn` or `efficientnet`).
-     Returns `{ status: "awake" | "sleepy", bbox: { x, y, w, h }, gradcam: { original, overlay } | null }`.
+1. Copy `.env.example` to `.env` and set `VITE_USE_MOCK=false` and `VITE_API_URL=http://127.0.0.1:8000`.
+2. The backend provides:
+   - `POST /predict` – multipart `frame` (JPEG/PNG) and `model` (`cnn`, `efficientnet`, or `resnet18`).
+     Returns `{ status: "awake" | "sleepy" | "no_face", bbox: { x, y, w, h } | null, gradcam: null }`.
      `bbox` values are fractions (0..1) of the frame.
-   - `GET /evaluation?model=cnn` – returns `{ eventDetectionRate: number | null }`.
+   - `GET /evaluation?model=cnn` – returns `{ eventDetectionRate: null }` until the metric protocol is defined.
 
 No evaluation numbers are generated in the frontend: Event Detection Rate stays empty until the backend supplies it.
 
