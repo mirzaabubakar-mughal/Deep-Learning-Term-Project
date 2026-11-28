@@ -1,0 +1,107 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  DETECTION_INTERVAL_MS,
+  SLEEPY_LIMIT_MS,
+  SOURCE_MODES,
+  STATUS,
+  TIMER_TICK_MS,
+  USE_MOCK,
+} from "../config/constants.js";
+import { predictFrame } from "../services/detectionService.js";
+import { captureFrame } from "../utils/captureFrame.js";
+
+// Runs the detection loop and the 5-second sleepy-eye rule.
+export default function useDetection({ videoRef, modelId, sourceMode, ready }) {
+  const [running, setRunning] = useState(false);
+  const [status, setStatus] = useState(STATUS.IDLE);
+  const [bbox, setBbox] = useState(null);
+  const [gradcam, setGradcam] = useState(null);
+  const [elapsedMs, setElapsedMs] = useState(0);
+  const [alarmActive, setAlarmActive] = useState(false);
+  const [eventCount, setEventCount] = useState(0);
+  const [error, setError] = useState(null);
+
+  const sleepySinceRef = useRef(null);
+  const alarmRef = useRef(false);
+
+  const resetTimer = useCallback(() => {
+    sleepySinceRef.current = null;
+    alarmRef.current = false;
+    setElapsedMs(0);
+    setAlarmActive(false);
+  }, []);
+
+  const start = useCallback(() => {
+    if (!ready) return;
+    resetTimer();
+    setError(null);
+    setEventCount(0);
+    setStatus(STATUS.AWAKE);
+    if (sourceMode === SOURCE_MODES.UPLOAD) videoRef.current?.play();
+    setRunning(true);
+  }, [ready, resetTimer, sourceMode, videoRef]);
+
+  const stop = useCallback(() => {
+    setRunning(false);
+    setStatus(STATUS.IDLE);
+    setBbox(null);
+    resetTimer();
+    if (sourceMode === SOURCE_MODES.UPLOAD) videoRef.current?.pause();
+  }, [resetTimer, sourceMode, videoRef]);
+
+  // Request predictions on an interval.
+  useEffect(() => {
+    if (!running) return undefined;
+    let busy = false;
+
+    const id = setInterval(async () => {
+      if (busy) return;
+      busy = true;
+      try {
+        const frame = await captureFrame(videoRef.current);
+        if (!frame && !USE_MOCK) return;
+        const prediction = await predictFrame(frame, modelId);
+        setStatus(prediction.status);
+        setBbox(prediction.bbox ?? null);
+        setGradcam(prediction.gradcam ?? null);
+        if (prediction.status === STATUS.SLEEPY) {
+          if (sleepySinceRef.current === null) sleepySinceRef.current = Date.now();
+        } else {
+          resetTimer();
+        }
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        busy = false;
+      }
+    }, DETECTION_INTERVAL_MS);
+
+    return () => clearInterval(id);
+  }, [running, modelId, videoRef, resetTimer]);
+
+  // Smooth timer and alarm trigger.
+  useEffect(() => {
+    if (!running) return undefined;
+    const id = setInterval(() => {
+      if (sleepySinceRef.current === null) return;
+      const elapsed = Math.min(Date.now() - sleepySinceRef.current, SLEEPY_LIMIT_MS);
+      setElapsedMs(elapsed);
+      if (elapsed >= SLEEPY_LIMIT_MS && !alarmRef.current) {
+        alarmRef.current = true;
+        setAlarmActive(true);
+        setEventCount((count) => count + 1);
+      }
+    }, TIMER_TICK_MS);
+    return () => clearInterval(id);
+  }, [running]);
+
+  // Uploaded videos stop detection when they finish.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return undefined;
+    video.addEventListener("ended", stop);
+    return () => video.removeEventListener("ended", stop);
+  }, [stop, videoRef]);
+
+  return { running, status, bbox, gradcam, elapsedMs, alarmActive, eventCount, error, start, stop };
+}

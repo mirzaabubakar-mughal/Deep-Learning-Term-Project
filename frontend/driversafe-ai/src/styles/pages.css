@@ -1,0 +1,15 @@
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 36px 0 48px; }
+.hero-title { font-size: 52px; }
+.intro { max-width: 680px; margin-bottom: 4px; }
+
+.num { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin-bottom: 14px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-soft-ink); font-weight: 800; }
+
+.cta { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 20px; }
+
+.three-col + .section-title, .row + .section-title { margin-top: 32px; }
+.section-title + .row, .section-title + .three-col { margin-top: 12px; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 28px; }
+  .hero-title { font-size: 28px; }
+}
