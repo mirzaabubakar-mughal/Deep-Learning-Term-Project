@@ -186,4 +186,5 @@ For `/predict`, `bbox` is the union of detected eye boxes or `null` when none ar
 ## Authors
 
 Mirza Abubakar
+
 Arham Ali
