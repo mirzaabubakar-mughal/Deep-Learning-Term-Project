@@ -1,0 +1,10 @@
+torch>=2.0
+torchvision>=0.15
+numpy<2
+pillow
+mediapipe==0.10.21
+opencv-contrib-python
+fastapi
+uvicorn[standard]
+python-multipart
+requests

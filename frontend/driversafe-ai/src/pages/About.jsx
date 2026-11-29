@@ -6,7 +6,7 @@ export default function About() {
       <span className="tag">About</span>
       <h1>About DriveSafe AI</h1>
       <p className="sub intro">
-        A drowsiness detection project that classifies the driver&apos;s eyes as Awake or Sleepy using two deep
+        A drowsiness detection project that classifies the driver&apos;s eyes as Awake or Sleepy using three deep
         learning models.
       </p>
 
@@ -19,21 +19,25 @@ export default function About() {
         </Card>
         <Card title="Explainability">
           <p className="sub small-text">
-            Grad-CAM overlays highlight the eye regions that influenced a prediction, so results can be inspected
-            rather than trusted blindly.
+            Grad-CAM is not implemented yet; predictions are currently based on each model&apos;s eye-crop
+            classification.
           </p>
         </Card>
       </div>
 
       <h2 className="section-title">Models</h2>
-      <div className="row spaced">
+      <div className="three-col spaced">
         <Card>
           <h3 className="card-heading">CNN</h3>
           <p className="sub small-text">Convolutional neural network trained for Awake and Sleepy eye classification.</p>
         </Card>
         <Card>
           <h3 className="card-heading">EfficientNet</h3>
-          <p className="sub small-text">Pretrained EfficientNet architecture fine-tuned for the same two classes.</p>
+          <p className="sub small-text">EfficientNet-B0 fine-tuned for the same two classes.</p>
+        </Card>
+        <Card>
+          <h3 className="card-heading">ResNet18</h3>
+          <p className="sub small-text">ResNet18 trained for the same two classes.</p>
         </Card>
       </div>
 
