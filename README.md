@@ -183,6 +183,7 @@ For `/predict`, `bbox` is the union of detected eye boxes or `null` when none ar
 - React and Vite
 - Weights & Biases
 
-## Author
+## Authors
 
+Mirza Abubakar
 Arham Ali
