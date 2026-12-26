@@ -88,10 +88,10 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="row">
+      {/* <div className="row">
         <PerformancePanel eventDetectionRate={eventDetectionRate} detectionEvents={detection.eventCount} />
         <GradCamPanel gradcam={detection.gradcam} />
-      </div>
+      </div> */}
     </>
   );
 }

@@ -1,4 +1,4 @@
-export const SLEEPY_LIMIT_MS = 5000;
+export const SLEEPY_LIMIT_MS = 3000;
 export const DETECTION_INTERVAL_MS = 500;
 export const TIMER_TICK_MS = 100;
 export const EYE_CLOSED_THRESHOLD = 0.5;

@@ -110,7 +110,8 @@ From the repository root, in the same or another PowerShell terminal, start the 
 
 ```powershell
 Set-Location backend
-..\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8000
+
 ```
 
 Open [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) for the interactive API docs and [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health) to check readiness. The requirements keep NumPy below 2 for MediaPipe compatibility and pin MediaPipe to `0.10.21`.

@@ -1,5 +1,5 @@
 """
-Standalone webcam preview: eye detection + model prediction + 5-second rule.
+Standalone webcam preview: eye detection + model prediction + 3-second rule.
 Nothing here talks to the frontend; it is only for verifying the pipeline.
 
     python demo_webcam.py                    # starts with EfficientNet
@@ -20,7 +20,7 @@ import torch
 from eye_detector import EyeDetector
 from models import MODEL_SPECS, THRESHOLD, load_model, predict_prob, preprocess
 
-SLEEPY_LIMIT_S = 5.0
+SLEEPY_LIMIT_S = 3.0
 MODEL_IDS = list(MODEL_SPECS)
 
 
